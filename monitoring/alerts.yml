@@ -1,0 +1,13 @@
+groups:
+  - name: availability
+    rules:
+      - alert: BackendDown
+        expr: up{job="taskflow"} == 0
+        for: 10s
+        annotations:
+          summary: TaskFlow API scrape failed
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m]))) > 0.5
+        for: 30s
+        annotations:
+          summary: P95 latency exceeds 500 ms

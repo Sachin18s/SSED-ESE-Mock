@@ -1,0 +1,6 @@
+1
+true
+true
+true
+{"message":"Task deleted"}true
+PASS http://127.0.0.1/api — register, login, create, database, cache, update, delete

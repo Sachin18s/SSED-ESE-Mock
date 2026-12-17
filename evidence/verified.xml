@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="SSED-DevOps-Labs" tests="38" failures="0" skipped="0" timestamp="2026-12-17T19:36:29">
+  <testcase classname="lab1" name="TC1.1: Dockerfiles exist for frontend/backend &amp; pass syntax audit" time="0.207"></testcase>
+  <testcase classname="lab1" name="TC1.2: Compose AST: shared user-defined bridge, depends_on &amp; restart" time="0.611"></testcase>
+  <testcase classname="lab1" name="TC1.3: Compose AST: backend publishes zero external host ports" time="0.609"></testcase>
+  <testcase classname="lab1" name="TC1.4: Runtime: frontend &amp; backend containers running with 0 restarts" time="2.023"></testcase>
+  <testcase classname="lab1" name="TC1.5: Runtime: containers share non-default custom bridge network" time="1.821"></testcase>
+  <testcase classname="lab1" name="TC1.6: Runtime: internal DNS resolves backend service &amp; TCP connects" time="1.018"></testcase>
+  <testcase classname="lab1" name="TC1.7: Security: backend port unreachable from host network" time="0.813"></testcase>
+  <testcase classname="lab1" name="TC1.8: Nginx syntax valid &amp; forwarding headers configured" time="0.813"></testcase>
+  <testcase classname="lab1" name="TC1.9: Nginx live HTTP proxy serves frontend &amp; forwards API upstream" time="0.208"></testcase>
+  <testcase classname="lab2" name="TC2.1: Image references follow registry + SemVer tagging convention" time="0.207"></testcase>
+  <testcase classname="lab2" name="TC2.2: OCI manifests pullable from container registry" time="0.207"></testcase>
+  <testcase classname="lab2" name="TC2.3: VM endpoint returns healthy HTTP response" time="0.207"></testcase>
+  <testcase classname="lab2" name="TC2.4: VM firewall blocks restricted backend/database ports" time="16.555"></testcase>
+  <testcase classname="lab2" name="TC2.5: VM SSH audit confirms published registry containers" time="0.612"></testcase>
+  <testcase classname="lab3" name="TC3.1: Terraform files present &amp; pass strict HCL formatting check" time="0.208"></testcase>
+  <testcase classname="lab3" name="TC3.2: Zero hardcoded secrets/keys &amp; state excluded via .gitignore" time="0.206"></testcase>
+  <testcase classname="lab3" name="TC3.3: Terraform init &amp; validate pass with 0 errors" time="2.833"></testcase>
+  <testcase classname="lab3" name="TC3.4: HCL defines provider, compute/container, network, tags &amp; out" time="0.210"></testcase>
+  <testcase classname="lab3" name="TC3.5: Idempotency check: terraform plan returns exit code 0" time="6.873"></testcase>
+  <testcase classname="lab3" name="TC3.6: State tracks live resources (or verified clean destroy log)" time="1.624"></testcase>
+  <testcase classname="lab4" name="TC4.1: K8s YAML manifests contain Deployment, Service &amp; core fields" time="0.209"></testcase>
+  <testcase classname="lab4" name="TC4.2: Server-side dry-run passes against Kubernetes API server" time="1.016"></testcase>
+  <testcase classname="lab4" name="TC4.3: Deployment meets min replicas with 0 unavailable Pods" time="0.411"></testcase>
+  <testcase classname="lab4" name="TC4.4: All selector-matched Pods are Running and Ready" time="0.619"></testcase>
+  <testcase classname="lab4" name="TC4.5: Service exposes Pods via valid type &amp; ready Endpoint IPs" time="1.217"></testcase>
+  <testcase classname="lab4" name="TC4.6: Chaos test: Pod deletion triggers self-healing with new UID" time="4.248"></testcase>
+  <testcase classname="lab4" name="TC4.7: Live HTTP traffic succeeds through Kubernetes Service" time="0.811"></testcase>
+  <testcase classname="lab5" name="TC5.1: Helm chart layout valid &amp; passes 'helm lint --strict'" time="0.814"></testcase>
+  <testcase classname="lab5" name="TC5.2: Anti-hardcoding: --set overrides dynamically render templates" time="1.014"></testcase>
+  <testcase classname="lab5" name="TC5.3: Lifecycle [1/4]: Install v1 in sandbox creates Revision 1" time="13.140"></testcase>
+  <testcase classname="lab5" name="TC5.4: Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2" time="6.690"></testcase>
+  <testcase classname="lab5" name="TC5.5: Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3" time="11.232"></testcase>
+  <testcase classname="lab5" name="TC5.6: Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans" time="2.029"></testcase>
+  <testcase classname="lab6" name="TC6.1: Prometheus healthy &amp; scraping &gt;=2 UP targets" time="0.206"></testcase>
+  <testcase classname="lab6" name="TC6.2: PromQL queries return active app/host telemetry vectors" time="0.206"></testcase>
+  <testcase classname="lab6" name="TC6.3: Prometheus alert rules cover latency &amp; downtime/error rates" time="0.208"></testcase>
+  <testcase classname="lab6" name="TC6.4: Grafana healthy with verified Prometheus datasource" time="0.209"></testcase>
+  <testcase classname="lab6" name="TC6.5: Grafana custom dashboard has &gt;=4 panels with live PromQL" time="0.207"></testcase>
+</testsuite>

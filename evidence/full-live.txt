@@ -1,0 +1,111 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-193506)
+[INFO]  Suites=all | Destructive=true | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 1: Lab 1 — Docker Compose, Bridge Network & Nginx Reverse Proxy
+======================================================================
+  [PASS] TC1.1  ( 2/ 2 pts |   207ms) Dockerfiles exist for frontend/backend & pass syntax audit
+         | Verified 2 Dockerfiles
+  [PASS] TC1.2  ( 3/ 3 pts |   611ms) Compose AST: shared user-defined bridge, depends_on & restart
+         | Shared bridge network='app-net', depends_on & restart verified
+  [PASS] TC1.3  ( 2/ 2 pts |   609ms) Compose AST: backend publishes zero external host ports
+         | Backend has 0 host-published ports in Compose AST
+  [PASS] TC1.4  ( 2/ 2 pts |  2023ms) Runtime: frontend & backend containers running with 0 restarts
+         | Both frontend and backend are running with 0 restarts
+  [PASS] TC1.5  ( 2/ 2 pts |  1821ms) Runtime: containers share non-default custom bridge network
+         | Verified runtime custom bridge network: ese_app-net
+  [PASS] TC1.6  ( 2/ 2 pts |  1018ms) Runtime: internal DNS resolves backend service & TCP connects
+         | Internal DNS resolved 'backend' and TCP:3100 reachable
+  [PASS] TC1.7  ( 1/ 1 pts |   813ms) Security: backend port unreachable from host network
+         | Backend port 3100 confirmed unreachable from host
+  [PASS] TC1.8  ( 2/ 2 pts |   813ms) Nginx syntax valid & forwarding headers configured
+         | Nginx syntax valid and all 4 reverse-proxy forwarding headers present
+  [PASS] TC1.9  ( 2/ 2 pts |   208ms) Nginx live HTTP proxy serves frontend & forwards API upstream
+         | Nginx live frontend (OK) and upstream proxy /api/ (HTTP 404)
+
+======================================================================
+  SUITE 2: Lab 2 — Container Registry & Local VM Deployment
+======================================================================
+  [PASS] TC2.1  ( 2/ 2 pts |   207ms) Image references follow registry + SemVer tagging convention
+         | Verified versioned registry references
+  [PASS] TC2.2  ( 3/ 3 pts |   207ms) OCI manifests pullable from container registry
+         | Both frontend and backend manifests verified live in registry
+  [PASS] TC2.3  ( 3/ 3 pts |   207ms) VM endpoint returns healthy HTTP response
+         | VM http://192.168.247.2:80 healthy (HTTP 200, 374B, latency=0.009514s)
+  [PASS] TC2.4  ( 2/ 2 pts | 16555ms) VM firewall blocks restricted backend/database ports
+         | Verified restricted ports (3000,3100,3001,5432,6379) are blocked by VM firewall
+  [PASS] TC2.5  ( 2/ 2 pts |   612ms) VM SSH audit confirms published registry containers
+         | VM confirmed running published registry containers
+
+======================================================================
+  SUITE 3: Lab 3 — Terraform Declarative IaC Provisioning
+======================================================================
+  [PASS] TC3.1  ( 2/ 2 pts |   208ms) Terraform files present & pass strict HCL formatting check
+         | Found 1 .tf files; HCL formatting valid
+  [PASS] TC3.2  ( 2/ 2 pts |   206ms) Zero hardcoded secrets/keys & state excluded via .gitignore
+         | Zero hardcoded secrets detected in Terraform configs
+  [PASS] TC3.3  ( 3/ 3 pts |  2833ms) Terraform init & validate pass with 0 errors
+         | terraform validate passed (0 errors)
+  [PASS] TC3.4  ( 3/ 3 pts |   210ms) HCL defines provider, compute/container, network, tags & out
+         | HCL covers provider, compute/container, network/firewall, tags/labels, and output
+  [PASS] TC3.5  ( 3/ 3 pts |  6873ms) Idempotency check: terraform plan returns exit code 0
+         | Terraform plan returned exit code 0 (strictly idempotent, zero drift)
+  [PASS] TC3.6  ( 2/ 2 pts |  1624ms) State tracks live resources (or verified clean destroy log)
+         | State tracks 5 live resources with valid endpoint output
+
+======================================================================
+  SUITE 4: Lab 4 — Kubernetes Deployment, Service & Chaos Self-Healing
+======================================================================
+  [PASS] TC4.1  ( 2/ 2 pts |   209ms) K8s YAML manifests contain Deployment, Service & core fields
+         | Static Kubernetes manifest structure verified
+  [PASS] TC4.2  ( 2/ 2 pts |  1016ms) Server-side dry-run passes against Kubernetes API server
+         | Server-side dry-run passed against active API server
+  [PASS] TC4.3  ( 3/ 3 pts |   411ms) Deployment meets min replicas with 0 unavailable Pods
+         | Deployment 'ssed-frontend' healthy (3/3 ready)
+  [PASS] TC4.4  ( 3/ 3 pts |   619ms) All selector-matched Pods are Running and Ready
+         | All 3 Pods matching 'app=ssed-frontend' are Running & Ready
+  [PASS] TC4.5  ( 3/ 3 pts |  1217ms) Service exposes Pods via valid type & ready Endpoint IPs
+         | Service 'ssed-frontend-svc' (NodePort) routing to 3 ready Pod endpoints
+  [PASS] TC4.6  ( 4/ 4 pts |  4248ms) Chaos test: Pod deletion triggers self-healing with new UID
+         | Self-healing verified: terminated ssed-frontend-5dff785747-vqkh9 (UID=023ad036-02d2-4293-ad47-cd520b5e7d52), recovered 3 ready replicas in 3s
+  [PASS] TC4.7  ( 3/ 3 pts |   811ms) Live HTTP traffic succeeds through Kubernetes Service
+         | Service 'ssed-frontend-svc' verified live over port-forward (port 80)
+
+======================================================================
+  SUITE 5: Lab 5 — Helm Chart Templating & Release Lifecycle Pipeline
+======================================================================
+  [PASS] TC5.1  ( 2/ 2 pts |   814ms) Helm chart layout valid & passes 'helm lint --strict'
+         | Helm chart structure valid and passed 'helm lint --strict'
+  [PASS] TC5.2  ( 4/ 4 pts |  1014ms) Anti-hardcoding: --set overrides dynamically render templates
+         | Dynamic Go templating verified for tag, replicas, and service port
+  [PASS] TC5.3  ( 3/ 3 pts | 13140ms) Lifecycle [1/4]: Install v1 in sandbox creates Revision 1
+         | Sandbox install succeeded (ns=ssed-helm-193506-51057, Revision 1, tag=1.0.0)
+  [PASS] TC5.4  ( 3/ 3 pts |  6690ms) Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2
+         | Sandbox upgrade succeeded (Revision 2, live image contains 2.0.0)
+  [PASS] TC5.5  ( 3/ 3 pts | 11232ms) Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3
+         | Sandbox rollback succeeded (Revision 3 recorded; live image reverted to 1.0.0)
+  [PASS] TC5.6  ( 3/ 3 pts |  2029ms) Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans
+         | Sandbox uninstall cleanly purged release and all Kubernetes resources (0 orphans)
+
+======================================================================
+  SUITE 6: Lab 6 — Observability, Alerting & Dashboards
+======================================================================
+  [PASS] TC6.1  ( 3/ 3 pts |   206ms) Prometheus healthy & scraping >=2 UP targets
+         | Prometheus healthy with 3 UP targets (jobs: cadvisor, node, taskflow)
+  [PASS] TC6.2  ( 3/ 3 pts |   206ms) PromQL queries return active app/host telemetry vectors
+         | Verified live PromQL time-series vectors (1239 matching telemetry series)
+  [PASS] TC6.3  ( 4/ 4 pts |   208ms) Prometheus alert rules cover latency & downtime/error rates
+         | Verified 2 alerting rules covering both latency and downtime/errors
+  [PASS] TC6.4  ( 3/ 3 pts |   209ms) Grafana healthy with verified Prometheus datasource
+         | Grafana healthy and connected to Prometheus datasource (uid=prom)
+  [PASS] TC6.5  ( 4/ 4 pts |   207ms) Grafana custom dashboard has >=4 panels with live PromQL
+         | Verified Grafana dashboard 'TaskFlow • Local lab' (6 panels, 6 active PromQL expressions)
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-193506)
+======================================================================
+  Passed : 38   |   Failed : 0   |   Skipped : 0
+  Score  : 100 / 100 points (100%)
+======================================================================
+[INFO]  JSON report written to: report.json
+[INFO]  JUnit XML report written to: junit.xml

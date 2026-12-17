@@ -1,0 +1,95 @@
+Set kubectl context to "kind-ese"
+docker.io/library/postgres:16 alpine    	saved	
+application/vnd.oci.image.manifest.v1+json sha256:a2f7e20374cd8fd8ed4a588b79549e10589bea7b1686e77922f5ac741b80b8a1
+Importing	elapsed: 16.8s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/postgres:16 alpine    	saved	
+docker.io/library/redis:7 alpine        	saved	
+application/vnd.oci.image.manifest.v1+json sha256:a2f7e20374cd8fd8ed4a588b79549e10589bea7b1686e77922f5ac741b80b8a1
+application/vnd.oci.image.manifest.v1+json sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446
+Importing	elapsed: 16.8s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/postgres:16 alpine    	saved	
+docker.io/library/redis:7 alpine        	saved	
+localhost:5000/ssed backend:1.0.0       	saved	
+application/vnd.oci.image.manifest.v1+json sha256:a2f7e20374cd8fd8ed4a588b79549e10589bea7b1686e77922f5ac741b80b8a1
+application/vnd.oci.image.manifest.v1+json sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446
+application/vnd.oci.image.manifest.v1+json sha256:deb8224cd5931af98a8d30379b578c683a54136d20a77f1861c1261efd4f3732
+Importing	elapsed: 16.8s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/postgres:16 alpine    	saved	
+docker.io/library/redis:7 alpine        	saved	
+localhost:5000/ssed backend:1.0.0       	saved	
+localhost:5000/ssed frontend:1.0.0      	saved	
+application/vnd.oci.image.manifest.v1+json sha256:a2f7e20374cd8fd8ed4a588b79549e10589bea7b1686e77922f5ac741b80b8a1
+application/vnd.oci.image.manifest.v1+json sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446
+application/vnd.oci.image.manifest.v1+json sha256:deb8224cd5931af98a8d30379b578c683a54136d20a77f1861c1261efd4f3732
+application/vnd.oci.image.manifest.v1+json sha256:ae566c2dc682f6eeadd05d3b5d34d64d655b39050a1f87e43b70fe2b25abcf01
+Importing	elapsed: 16.8s	total:   0.0 B	(0.0 B/s)	
+docker.io/library/postgres:16 alpine    	saved	
+docker.io/library/redis:7 alpine        	saved	
+localhost:5000/ssed backend:1.0.0       	saved	
+localhost:5000/ssed frontend:1.0.0      	saved	
+localhost:5000/ssed frontend:2.0.0      	saved	
+application/vnd.oci.image.manifest.v1+json sha256:a2f7e20374cd8fd8ed4a588b79549e10589bea7b1686e77922f5ac741b80b8a1
+application/vnd.oci.image.manifest.v1+json sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446
+application/vnd.oci.image.manifest.v1+json sha256:deb8224cd5931af98a8d30379b578c683a54136d20a77f1861c1261efd4f3732
+application/vnd.oci.image.manifest.v1+json sha256:ae566c2dc682f6eeadd05d3b5d34d64d655b39050a1f87e43b70fe2b25abcf01
+application/vnd.oci.image.manifest.v1+json sha256:19c946a1660af77738ed8fa7e7c8a8f947562842398e15f2b42bc54677bb9530
+Importing	elapsed: 16.8s	total:   0.0 B	(0.0 B/s)	
+secret/taskflow created
+service/postgres created
+deployment.apps/postgres created
+service/redis created
+deployment.apps/redis created
+service/backend created
+service/ssed-backend-svc created
+deployment.apps/ssed-backend created
+service/ssed-frontend-svc created
+deployment.apps/ssed-frontend created
+configmap/schema created
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+deployment "redis" successfully rolled out
+Waiting for deployment "ssed-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ssed-backend" successfully rolled out
+deployment "ssed-frontend" successfully rolled out
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/postgres-6696d4df87-jbv92        1/1     Running   0          9s
+pod/redis-68bc67f975-lg2tz           1/1     Running   0          9s
+pod/ssed-backend-6bd9f9bfbf-psv4p    1/1     Running   0          9s
+pod/ssed-frontend-5dff785747-kvbs4   1/1     Running   0          9s
+pod/ssed-frontend-5dff785747-xcqkt   1/1     Running   0          9s
+pod/ssed-frontend-5dff785747-zjk2b   1/1     Running   0          9s
+
+NAME                        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend             ClusterIP   10.96.20.239    <none>        3000/TCP       9s
+service/kubernetes          ClusterIP   10.96.0.1       <none>        443/TCP        2m47s
+service/postgres            ClusterIP   10.96.10.178    <none>        5432/TCP       9s
+service/redis               ClusterIP   10.96.64.90     <none>        6379/TCP       9s
+service/ssed-backend-svc    ClusterIP   10.96.219.143   <none>        3000/TCP       9s
+service/ssed-frontend-svc   NodePort    10.96.252.27    <none>        80:30080/TCP   9s
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-192910)
+[INFO]  Suites=lab4 | Destructive=true | Strict=false | Timeout=90s
+
+======================================================================
+  SUITE 4: Lab 4 — Kubernetes Deployment, Service & Chaos Self-Healing
+======================================================================
+  [PASS] TC4.1  ( 2/ 2 pts |   207ms) K8s YAML manifests contain Deployment, Service & core fields
+         | Static Kubernetes manifest structure verified
+  [PASS] TC4.2  ( 2/ 2 pts |  1019ms) Server-side dry-run passes against Kubernetes API server
+         | Server-side dry-run passed against active API server
+  [PASS] TC4.3  ( 3/ 3 pts |   411ms) Deployment meets min replicas with 0 unavailable Pods
+         | Deployment 'ssed-frontend' healthy (3/3 ready)
+  [PASS] TC4.4  ( 3/ 3 pts |   818ms) All selector-matched Pods are Running and Ready
+         | All 3 Pods matching 'app=ssed-frontend' are Running & Ready
+  [PASS] TC4.5  ( 3/ 3 pts |  2239ms) Service exposes Pods via valid type & ready Endpoint IPs
+         | Service 'ssed-frontend-svc' (NodePort) routing to 3 ready Pod endpoints
+  [PASS] TC4.6  ( 4/ 4 pts |  6310ms) Chaos test: Pod deletion triggers self-healing with new UID
+         | Self-healing verified: terminated ssed-frontend-5dff785747-kvbs4 (UID=eb482f90-0ce0-4d94-a1aa-2cdc5478969b), recovered 3 ready replicas in 5s
+  [PASS] TC4.7  ( 3/ 3 pts |  1015ms) Live HTTP traffic succeeds through Kubernetes Service
+         | Service 'ssed-frontend-svc' verified live over port-forward (port 80)
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-192910)
+======================================================================
+  Passed : 7   |   Failed : 0   |   Skipped : 0
+  Score  : 20 / 20 points (100%)
+======================================================================

@@ -1,0 +1,39 @@
+==> Linting helm/ssed-makeup
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 19:29:26 2026
+NAMESPACE: practice
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+REVISION	UPDATED                 	STATUS  	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 19:29:26 2026	deployed	ssed-makeup-0.1.0	1.0.0      	Install complete
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>TaskFlow 1.0.0</title>  <script type="module" crossorigin src="/assets/index-Dp5VgsuS.js"></script>
+Release "ssed-release" has been upgraded. Happy Helming!
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 19:29:39 2026
+NAMESPACE: practice
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 19:29:26 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 19:29:39 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>TaskFlow 2.0.0</title>  <script type="module" crossorigin src="/assets/index-Dp5VgsuS.js"></script>
+Rollback was a success! Happy Helming!
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 19:29:26 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 19:29:39 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+3       	Thu Dec 17 19:29:50 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Rollback to 1   
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>TaskFlow 1.0.0</title>  <script type="module" crossorigin src="/assets/index-Dp5VgsuS.js"></script>
+release "ssed-release" uninstalled
+NAME                                 READY   STATUS        RESTARTS   AGE
+pod/postgres-6696d4df87-lfzxp        0/1     Completed     0          32s
+pod/redis-68bc67f975-ncbhs           0/1     Completed     0          32s
+pod/ssed-backend-6bd9f9bfbf-pcrvw    0/1     Completed     0          32s
+pod/ssed-frontend-5dff785747-2pbnv   1/1     Terminating   0          4s
+pod/ssed-frontend-5dff785747-9gclt   0/1     Completed     0          5s
+pod/ssed-frontend-5dff785747-t7qn9   0/1     Completed     0          8s
+No resources found in practice namespace.

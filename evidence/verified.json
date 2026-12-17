@@ -1,0 +1,393 @@
+{
+  "run_id": "ssed-verify-20261217-193506",
+  "timestamp": "2026-12-17T19:36:29+0000",
+  "summary": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "points_earned": 100,
+    "points_possible": 100
+  },
+  "tests": [
+    {
+      "id": "TC1.1",
+      "suite": "lab1",
+      "name": "Dockerfiles exist for frontend/backend & pass syntax audit",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 207,
+      "message": "Verified 2 Dockerfiles"
+    },
+    {
+      "id": "TC1.2",
+      "suite": "lab1",
+      "name": "Compose AST: shared user-defined bridge, depends_on & restart",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 611,
+      "message": "Shared bridge network='app-net', depends_on & restart verified"
+    },
+    {
+      "id": "TC1.3",
+      "suite": "lab1",
+      "name": "Compose AST: backend publishes zero external host ports",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 609,
+      "message": "Backend has 0 host-published ports in Compose AST"
+    },
+    {
+      "id": "TC1.4",
+      "suite": "lab1",
+      "name": "Runtime: frontend & backend containers running with 0 restarts",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 2023,
+      "message": "Both frontend and backend are running with 0 restarts"
+    },
+    {
+      "id": "TC1.5",
+      "suite": "lab1",
+      "name": "Runtime: containers share non-default custom bridge network",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1821,
+      "message": "Verified runtime custom bridge network: ese_app-net"
+    },
+    {
+      "id": "TC1.6",
+      "suite": "lab1",
+      "name": "Runtime: internal DNS resolves backend service & TCP connects",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1018,
+      "message": "Internal DNS resolved 'backend' and TCP:3100 reachable"
+    },
+    {
+      "id": "TC1.7",
+      "suite": "lab1",
+      "name": "Security: backend port unreachable from host network",
+      "status": "PASS",
+      "points": 1,
+      "max_points": 1,
+      "duration_ms": 813,
+      "message": "Backend port 3100 confirmed unreachable from host"
+    },
+    {
+      "id": "TC1.8",
+      "suite": "lab1",
+      "name": "Nginx syntax valid & forwarding headers configured",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 813,
+      "message": "Nginx syntax valid and all 4 reverse-proxy forwarding headers present"
+    },
+    {
+      "id": "TC1.9",
+      "suite": "lab1",
+      "name": "Nginx live HTTP proxy serves frontend & forwards API upstream",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 208,
+      "message": "Nginx live frontend (OK) and upstream proxy /api/ (HTTP 404)"
+    },
+    {
+      "id": "TC2.1",
+      "suite": "lab2",
+      "name": "Image references follow registry + SemVer tagging convention",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 207,
+      "message": "Verified versioned registry references"
+    },
+    {
+      "id": "TC2.2",
+      "suite": "lab2",
+      "name": "OCI manifests pullable from container registry",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 207,
+      "message": "Both frontend and backend manifests verified live in registry"
+    },
+    {
+      "id": "TC2.3",
+      "suite": "lab2",
+      "name": "VM endpoint returns healthy HTTP response",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 207,
+      "message": "VM http://192.168.247.2:80 healthy (HTTP 200, 374B, latency=0.009514s)"
+    },
+    {
+      "id": "TC2.4",
+      "suite": "lab2",
+      "name": "VM firewall blocks restricted backend/database ports",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 16555,
+      "message": "Verified restricted ports (3000,3100,3001,5432,6379) are blocked by VM firewall"
+    },
+    {
+      "id": "TC2.5",
+      "suite": "lab2",
+      "name": "VM SSH audit confirms published registry containers",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 612,
+      "message": "VM confirmed running published registry containers"
+    },
+    {
+      "id": "TC3.1",
+      "suite": "lab3",
+      "name": "Terraform files present & pass strict HCL formatting check",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 208,
+      "message": "Found 1 .tf files; HCL formatting valid"
+    },
+    {
+      "id": "TC3.2",
+      "suite": "lab3",
+      "name": "Zero hardcoded secrets/keys & state excluded via .gitignore",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 206,
+      "message": "Zero hardcoded secrets detected in Terraform configs"
+    },
+    {
+      "id": "TC3.3",
+      "suite": "lab3",
+      "name": "Terraform init & validate pass with 0 errors",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 2833,
+      "message": "terraform validate passed (0 errors)"
+    },
+    {
+      "id": "TC3.4",
+      "suite": "lab3",
+      "name": "HCL defines provider, compute/container, network, tags & out",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 210,
+      "message": "HCL covers provider, compute/container, network/firewall, tags/labels, and output"
+    },
+    {
+      "id": "TC3.5",
+      "suite": "lab3",
+      "name": "Idempotency check: terraform plan returns exit code 0",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 6873,
+      "message": "Terraform plan returned exit code 0 (strictly idempotent, zero drift)"
+    },
+    {
+      "id": "TC3.6",
+      "suite": "lab3",
+      "name": "State tracks live resources (or verified clean destroy log)",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1624,
+      "message": "State tracks 5 live resources with valid endpoint output"
+    },
+    {
+      "id": "TC4.1",
+      "suite": "lab4",
+      "name": "K8s YAML manifests contain Deployment, Service & core fields",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 209,
+      "message": "Static Kubernetes manifest structure verified"
+    },
+    {
+      "id": "TC4.2",
+      "suite": "lab4",
+      "name": "Server-side dry-run passes against Kubernetes API server",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 1016,
+      "message": "Server-side dry-run passed against active API server"
+    },
+    {
+      "id": "TC4.3",
+      "suite": "lab4",
+      "name": "Deployment meets min replicas with 0 unavailable Pods",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 411,
+      "message": "Deployment 'ssed-frontend' healthy (3/3 ready)"
+    },
+    {
+      "id": "TC4.4",
+      "suite": "lab4",
+      "name": "All selector-matched Pods are Running and Ready",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 619,
+      "message": "All 3 Pods matching 'app=ssed-frontend' are Running & Ready"
+    },
+    {
+      "id": "TC4.5",
+      "suite": "lab4",
+      "name": "Service exposes Pods via valid type & ready Endpoint IPs",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 1217,
+      "message": "Service 'ssed-frontend-svc' (NodePort) routing to 3 ready Pod endpoints"
+    },
+    {
+      "id": "TC4.6",
+      "suite": "lab4",
+      "name": "Chaos test: Pod deletion triggers self-healing with new UID",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 4248,
+      "message": "Self-healing verified: terminated ssed-frontend-5dff785747-vqkh9 (UID=023ad036-02d2-4293-ad47-cd520b5e7d52), recovered 3 ready replicas in 3s"
+    },
+    {
+      "id": "TC4.7",
+      "suite": "lab4",
+      "name": "Live HTTP traffic succeeds through Kubernetes Service",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 811,
+      "message": "Service 'ssed-frontend-svc' verified live over port-forward (port 80)"
+    },
+    {
+      "id": "TC5.1",
+      "suite": "lab5",
+      "name": "Helm chart layout valid & passes 'helm lint --strict'",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 814,
+      "message": "Helm chart structure valid and passed 'helm lint --strict'"
+    },
+    {
+      "id": "TC5.2",
+      "suite": "lab5",
+      "name": "Anti-hardcoding: --set overrides dynamically render templates",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 1014,
+      "message": "Dynamic Go templating verified for tag, replicas, and service port"
+    },
+    {
+      "id": "TC5.3",
+      "suite": "lab5",
+      "name": "Lifecycle [1/4]: Install v1 in sandbox creates Revision 1",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 13140,
+      "message": "Sandbox install succeeded (ns=ssed-helm-193506-51057, Revision 1, tag=1.0.0)"
+    },
+    {
+      "id": "TC5.4",
+      "suite": "lab5",
+      "name": "Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 6690,
+      "message": "Sandbox upgrade succeeded (Revision 2, live image contains 2.0.0)"
+    },
+    {
+      "id": "TC5.5",
+      "suite": "lab5",
+      "name": "Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 11232,
+      "message": "Sandbox rollback succeeded (Revision 3 recorded; live image reverted to 1.0.0)"
+    },
+    {
+      "id": "TC5.6",
+      "suite": "lab5",
+      "name": "Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 2029,
+      "message": "Sandbox uninstall cleanly purged release and all Kubernetes resources (0 orphans)"
+    },
+    {
+      "id": "TC6.1",
+      "suite": "lab6",
+      "name": "Prometheus healthy & scraping >=2 UP targets",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "Prometheus healthy with 3 UP targets (jobs: cadvisor, node, taskflow)"
+    },
+    {
+      "id": "TC6.2",
+      "suite": "lab6",
+      "name": "PromQL queries return active app/host telemetry vectors",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 206,
+      "message": "Verified live PromQL time-series vectors (1239 matching telemetry series)"
+    },
+    {
+      "id": "TC6.3",
+      "suite": "lab6",
+      "name": "Prometheus alert rules cover latency & downtime/error rates",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 208,
+      "message": "Verified 2 alerting rules covering both latency and downtime/errors"
+    },
+    {
+      "id": "TC6.4",
+      "suite": "lab6",
+      "name": "Grafana healthy with verified Prometheus datasource",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 209,
+      "message": "Grafana healthy and connected to Prometheus datasource (uid=prom)"
+    },
+    {
+      "id": "TC6.5",
+      "suite": "lab6",
+      "name": "Grafana custom dashboard has >=4 panels with live PromQL",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 207,
+      "message": "Verified Grafana dashboard 'TaskFlow • Local lab' (6 panels, 6 active PromQL expressions)"
+    }
+  ]
+}

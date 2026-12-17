@@ -1,0 +1,55 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>TaskFlow • Practical results</title>
+<style>
+body{max-width:900px;margin:auto;padding:5vw;background:#f6f6f1;color:#142c30;font:16px/1.5 system-ui}
+h1{font-size:clamp(32px,6vw,56px);letter-spacing:-.045em;margin:12px 0}h2{font-size:20px;margin:0}
+b,a{color:#006c60}header{border-bottom:3px solid #143f40;padding-bottom:18px}
+section{background:white;padding:24px;margin:18px 0;border:1px solid #d7dedb;border-radius:10px}
+aside{float:right;font-size:19px;font-weight:700}summary{cursor:pointer;padding:9px 0}
+details{border-top:1px solid #e3e8e5}details p{margin:0 0 14px;color:#48615e}
+small{font:bold 13px monospace;color:#006c60;letter-spacing:.03em}a{display:inline-block;margin:8px 18px 0 0}
+@media print{section{break-inside:avoid}}
+</style><header><small>AI316B &nbsp; / &nbsp; SACHIN18S &nbsp; / &nbsp; LOCAL MOCK</small><h1>TaskFlow &nbsp; 100 / 100</h1>
+38 passed · 0 failed · 0 skipped · 2026-12-17T19:36:29+0000
+<br><a href="PRACTICE.md">Practice guide</a><a href="evidence/full-live.txt">Live transcript</a>
+<a href="evidence/incident.json">Firing alert</a></header>
+<p>Answer each question aloud. Expand a test to see the grader’s evidence.</p><section><aside>18 / 18</aside><small>LAB 01</small><h2>Compose &amp; Nginx</h2><p>Trace a request from the browser to Express. Why does only one container need a published port?</p><details><summary><small>TC1.1 PASS</small> &nbsp; Dockerfiles exist for frontend/backend &amp; pass syntax audit</summary>
+        <p>Verified 2 Dockerfiles · 207 ms</p></details><details><summary><small>TC1.2 PASS</small> &nbsp; Compose AST: shared user-defined bridge, depends_on &amp; restart</summary>
+        <p>Shared bridge network=&#x27;app-net&#x27;, depends_on &amp; restart verified · 611 ms</p></details><details><summary><small>TC1.3 PASS</small> &nbsp; Compose AST: backend publishes zero external host ports</summary>
+        <p>Backend has 0 host-published ports in Compose AST · 609 ms</p></details><details><summary><small>TC1.4 PASS</small> &nbsp; Runtime: frontend &amp; backend containers running with 0 restarts</summary>
+        <p>Both frontend and backend are running with 0 restarts · 2023 ms</p></details><details><summary><small>TC1.5 PASS</small> &nbsp; Runtime: containers share non-default custom bridge network</summary>
+        <p>Verified runtime custom bridge network: ese_app-net · 1821 ms</p></details><details><summary><small>TC1.6 PASS</small> &nbsp; Runtime: internal DNS resolves backend service &amp; TCP connects</summary>
+        <p>Internal DNS resolved &#x27;backend&#x27; and TCP:3100 reachable · 1018 ms</p></details><details><summary><small>TC1.7 PASS</small> &nbsp; Security: backend port unreachable from host network</summary>
+        <p>Backend port 3100 confirmed unreachable from host · 813 ms</p></details><details><summary><small>TC1.8 PASS</small> &nbsp; Nginx syntax valid &amp; forwarding headers configured</summary>
+        <p>Nginx syntax valid and all 4 reverse-proxy forwarding headers present · 813 ms</p></details><details><summary><small>TC1.9 PASS</small> &nbsp; Nginx live HTTP proxy serves frontend &amp; forwards API upstream</summary>
+        <p>Nginx live frontend (OK) and upstream proxy /api/ (HTTP 404) · 208 ms</p></details><a href="evidence/app.png">View lab evidence →</a></section><section><aside>12 / 12</aside><small>LAB 02</small><h2>Registry &amp; VM</h2><p>Explain why localhost changes inside a VM and how the registry tunnel works.</p><details><summary><small>TC2.1 PASS</small> &nbsp; Image references follow registry + SemVer tagging convention</summary>
+        <p>Verified versioned registry references · 207 ms</p></details><details><summary><small>TC2.2 PASS</small> &nbsp; OCI manifests pullable from container registry</summary>
+        <p>Both frontend and backend manifests verified live in registry · 207 ms</p></details><details><summary><small>TC2.3 PASS</small> &nbsp; VM endpoint returns healthy HTTP response</summary>
+        <p>VM http://192.168.247.2:80 healthy (HTTP 200, 374B, latency=0.009514s) · 207 ms</p></details><details><summary><small>TC2.4 PASS</small> &nbsp; VM firewall blocks restricted backend/database ports</summary>
+        <p>Verified restricted ports (3000,3100,3001,5432,6379) are blocked by VM firewall · 16555 ms</p></details><details><summary><small>TC2.5 PASS</small> &nbsp; VM SSH audit confirms published registry containers</summary>
+        <p>VM confirmed running published registry containers · 612 ms</p></details><a href="evidence/vm.txt">View lab evidence →</a></section><section><aside>15 / 15</aside><small>LAB 03</small><h2>Terraform</h2><p>Predict the second plan&#x27;s exit code and explain the role of state.</p><details><summary><small>TC3.1 PASS</small> &nbsp; Terraform files present &amp; pass strict HCL formatting check</summary>
+        <p>Found 1 .tf files; HCL formatting valid · 208 ms</p></details><details><summary><small>TC3.2 PASS</small> &nbsp; Zero hardcoded secrets/keys &amp; state excluded via .gitignore</summary>
+        <p>Zero hardcoded secrets detected in Terraform configs · 206 ms</p></details><details><summary><small>TC3.3 PASS</small> &nbsp; Terraform init &amp; validate pass with 0 errors</summary>
+        <p>terraform validate passed (0 errors) · 2833 ms</p></details><details><summary><small>TC3.4 PASS</small> &nbsp; HCL defines provider, compute/container, network, tags &amp; out</summary>
+        <p>HCL covers provider, compute/container, network/firewall, tags/labels, and output · 210 ms</p></details><details><summary><small>TC3.5 PASS</small> &nbsp; Idempotency check: terraform plan returns exit code 0</summary>
+        <p>Terraform plan returned exit code 0 (strictly idempotent, zero drift) · 6873 ms</p></details><details><summary><small>TC3.6 PASS</small> &nbsp; State tracks live resources (or verified clean destroy log)</summary>
+        <p>State tracks 5 live resources with valid endpoint output · 1624 ms</p></details><a href="evidence/live-infra.txt">View lab evidence →</a></section><section><aside>20 / 20</aside><small>LAB 04</small><h2>Kubernetes</h2><p>Delete one frontend Pod. Which controller replaces it and how do you prove the UID changed?</p><details><summary><small>TC4.1 PASS</small> &nbsp; K8s YAML manifests contain Deployment, Service &amp; core fields</summary>
+        <p>Static Kubernetes manifest structure verified · 209 ms</p></details><details><summary><small>TC4.2 PASS</small> &nbsp; Server-side dry-run passes against Kubernetes API server</summary>
+        <p>Server-side dry-run passed against active API server · 1016 ms</p></details><details><summary><small>TC4.3 PASS</small> &nbsp; Deployment meets min replicas with 0 unavailable Pods</summary>
+        <p>Deployment &#x27;ssed-frontend&#x27; healthy (3/3 ready) · 411 ms</p></details><details><summary><small>TC4.4 PASS</small> &nbsp; All selector-matched Pods are Running and Ready</summary>
+        <p>All 3 Pods matching &#x27;app=ssed-frontend&#x27; are Running &amp; Ready · 619 ms</p></details><details><summary><small>TC4.5 PASS</small> &nbsp; Service exposes Pods via valid type &amp; ready Endpoint IPs</summary>
+        <p>Service &#x27;ssed-frontend-svc&#x27; (NodePort) routing to 3 ready Pod endpoints · 1217 ms</p></details><details><summary><small>TC4.6 PASS</small> &nbsp; Chaos test: Pod deletion triggers self-healing with new UID</summary>
+        <p>Self-healing verified: terminated ssed-frontend-5dff785747-vqkh9 (UID=023ad036-02d2-4293-ad47-cd520b5e7d52), recovered 3 ready replicas in 3s · 4248 ms</p></details><details><summary><small>TC4.7 PASS</small> &nbsp; Live HTTP traffic succeeds through Kubernetes Service</summary>
+        <p>Service &#x27;ssed-frontend-svc&#x27; verified live over port-forward (port 80) · 811 ms</p></details><a href="evidence/cluster.txt">View lab evidence →</a></section><section><aside>18 / 18</aside><small>LAB 05</small><h2>Helm</h2><p>Show the running image at each revision. Why does rolling back to 1 produce revision 3?</p><details><summary><small>TC5.1 PASS</small> &nbsp; Helm chart layout valid &amp; passes &#x27;helm lint --strict&#x27;</summary>
+        <p>Helm chart structure valid and passed &#x27;helm lint --strict&#x27; · 814 ms</p></details><details><summary><small>TC5.2 PASS</small> &nbsp; Anti-hardcoding: --set overrides dynamically render templates</summary>
+        <p>Dynamic Go templating verified for tag, replicas, and service port · 1014 ms</p></details><details><summary><small>TC5.3 PASS</small> &nbsp; Lifecycle [1/4]: Install v1 in sandbox creates Revision 1</summary>
+        <p>Sandbox install succeeded (ns=ssed-helm-193506-51057, Revision 1, tag=1.0.0) · 13140 ms</p></details><details><summary><small>TC5.4 PASS</small> &nbsp; Lifecycle [2/4]: Atomic upgrade to v2 creates Revision 2</summary>
+        <p>Sandbox upgrade succeeded (Revision 2, live image contains 2.0.0) · 6690 ms</p></details><details><summary><small>TC5.5 PASS</small> &nbsp; Lifecycle [3/4]: Rollback to v1 creates monotonic Revision 3</summary>
+        <p>Sandbox rollback succeeded (Revision 3 recorded; live image reverted to 1.0.0) · 11232 ms</p></details><details><summary><small>TC5.6 PASS</small> &nbsp; Lifecycle [4/4]: Uninstall cleanly removes all K8s orphans</summary>
+        <p>Sandbox uninstall cleanly purged release and all Kubernetes resources (0 orphans) · 2029 ms</p></details><a href="evidence/release.txt">View lab evidence →</a></section><section><aside>17 / 17</aside><small>LAB 06</small><h2>Observability</h2><p>Which signal distinguishes downtime from slow requests? Find the outage in the graph.</p><details><summary><small>TC6.1 PASS</small> &nbsp; Prometheus healthy &amp; scraping &gt;=2 UP targets</summary>
+        <p>Prometheus healthy with 3 UP targets (jobs: cadvisor, node, taskflow) · 206 ms</p></details><details><summary><small>TC6.2 PASS</small> &nbsp; PromQL queries return active app/host telemetry vectors</summary>
+        <p>Verified live PromQL time-series vectors (1239 matching telemetry series) · 206 ms</p></details><details><summary><small>TC6.3 PASS</small> &nbsp; Prometheus alert rules cover latency &amp; downtime/error rates</summary>
+        <p>Verified 2 alerting rules covering both latency and downtime/errors · 208 ms</p></details><details><summary><small>TC6.4 PASS</small> &nbsp; Grafana healthy with verified Prometheus datasource</summary>
+        <p>Grafana healthy and connected to Prometheus datasource (uid=prom) · 209 ms</p></details><details><summary><small>TC6.5 PASS</small> &nbsp; Grafana custom dashboard has &gt;=4 panels with live PromQL</summary>
+        <p>Verified Grafana dashboard &#x27;TaskFlow • Local lab&#x27; (6 panels, 6 active PromQL expressions) · 207 ms</p></details><a href="evidence/grafana.png">View lab evidence →</a></section></html>

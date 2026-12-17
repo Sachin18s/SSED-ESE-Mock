@@ -1,0 +1,19 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens3             UP             10.0.2.15/24 metric 100 fec0::5054:ff:fe12:3456/64 fe80::5054:ff:fe12:3456/64 
+ens4             UP             192.168.247.2/30 fe80::5054:ff:fe12:3478/64 
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+localhost:5000/ssed-frontend:1.0.0 0.0.0.0:80->80/tcp, [::]:80->80/tcp
+localhost:5000/ssed-backend:1.0.0 3000/tcp
+redis:7-alpine 6379/tcp
+postgres:16-alpine 5432/tcp

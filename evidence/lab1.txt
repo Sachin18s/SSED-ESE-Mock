@@ -1,0 +1,31 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-193012)
+[INFO]  Suites=lab1 | Destructive=false | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 1: Lab 1 — Docker Compose, Bridge Network & Nginx Reverse Proxy
+======================================================================
+  [PASS] TC1.1  ( 2/ 2 pts |   207ms) Dockerfiles exist for frontend/backend & pass syntax audit
+         | Verified 2 Dockerfiles
+  [PASS] TC1.2  ( 3/ 3 pts |   811ms) Compose AST: shared user-defined bridge, depends_on & restart
+         | Shared bridge network='app-net', depends_on & restart verified
+  [PASS] TC1.3  ( 2/ 2 pts |   612ms) Compose AST: backend publishes zero external host ports
+         | Backend has 0 host-published ports in Compose AST
+  [PASS] TC1.4  ( 2/ 2 pts |  1819ms) Runtime: frontend & backend containers running with 0 restarts
+         | Both frontend and backend are running with 0 restarts
+  [PASS] TC1.5  ( 2/ 2 pts |  1821ms) Runtime: containers share non-default custom bridge network
+         | Verified runtime custom bridge network: ese_app-net
+  [PASS] TC1.6  ( 2/ 2 pts |  1419ms) Runtime: internal DNS resolves backend service & TCP connects
+         | Internal DNS resolved 'backend' and TCP:3100 reachable
+  [PASS] TC1.7  ( 1/ 1 pts |  1054ms) Security: backend port unreachable from host network
+         | Backend port 3100 confirmed unreachable from host
+  [PASS] TC1.8  ( 2/ 2 pts |   813ms) Nginx syntax valid & forwarding headers configured
+         | Nginx syntax valid and all 4 reverse-proxy forwarding headers present
+  [PASS] TC1.9  ( 2/ 2 pts |   205ms) Nginx live HTTP proxy serves frontend & forwards API upstream
+         | Nginx live frontend (OK) and upstream proxy /api/ (HTTP 404)
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-193012)
+======================================================================
+  Passed : 9   |   Failed : 0   |   Skipped : 0
+  Score  : 18 / 18 points (100%)
+======================================================================
